@@ -1,0 +1,355 @@
+<!doctype html>
+
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>site de Desenvolvedores de Sistemas</title>  <!-- Fonts -->  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&family=Playfair+Display:wght@400;600;700;900&display=swap" rel="stylesheet">  <style>
+    /* ========== RESET ========== */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color:#ececec;
+      background:linear-gradient(180deg,#0b0b0b 0%, #0f0f10 40%, #101215 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      scroll-behavior:smooth;
+    }
+
+    /* ========== LAYOUT ========== */
+    :root{
+      --accent:#6fb7ff; /* suave azul tecnológico */
+      --muted:#bfb6ad;  /* bege */
+      --card:#151515;
+      --glass:rgba(255,255,255,0.04);
+      --radius:14px;
+      --container:1200px;
+    }
+
+    .wrap{max-width:var(--container);margin:0 auto;padding:0 24px}
+
+    /* ====== NAVBAR ====== */
+    header{
+      position:sticky;top:0;z-index:40;background:linear-gradient(180deg,rgba(11,11,11,0.85),rgba(11,11,11,0.6));backdrop-filter:blur(6px);
+      border-bottom:1px solid rgba(255,255,255,0.03);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{
+      width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--muted),#2b2b2b);display:flex;align-items:center;justify-content:center;font-weight:700;color:#0b0b0b;font-family:'Playfair Display';
+      box-shadow:0 6px 18px rgba(0,0,0,0.5) inset;
+    }
+    .brand h3{margin:0;font-family:'Playfair Display';font-weight:700;letter-spacing:0.6px;color:#fff}
+
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;align-items:center}
+    nav a{color:rgba(255,255,255,0.78);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:500}
+    nav a:hover{color:var(--accent);background:rgba(111,183,255,0.04)}
+    nav a.active{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+
+    .cta{background:linear-gradient(90deg,var(--accent),#8ad6ff);color:#05121b;padding:8px 14px;border-radius:10px;font-weight:700;box-shadow:0 6px 18px rgba(111,183,255,0.08)}
+
+    /* ====== HERO ====== */
+    .hero{
+      min-height:72vh;display:grid;align-items:center;padding:72px 0;gap:32px
+    }
+    .hero-grid{display:grid;grid-template-columns:1fr 420px;gap:48px;align-items:center}
+
+    .hero h1{font-family:'Playfair Display';font-size:44px;line-height:1.02;margin:0;color:#f7f7f7}
+    .hero p.lead{color:var(--muted);margin-top:18px;max-width:60ch;font-size:1.05rem}
+
+    .mock{
+      border-radius:18px;background:linear-gradient(180deg,#121212,#1c1c1c);padding:18px;border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+      transform:translateY(0);transition:transform .6s cubic-bezier(.2,.9,.3,1);
+      position:relative;overflow:hidden
+    }
+    .mock img{display:block;width:100%;height:auto;border-radius:10px}
+    .mock:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 10%, rgba(0,0,0,0.25));pointer-events:none}
+
+    .hero .cta-row{margin-top:22px;display:flex;gap:12px;align-items:center}
+
+    /* ====== SECTIONS ====== */
+    section{padding:84px 0;border-top:1px solid rgba(255,255,255,0.02)}
+    .section-title{display:flex;align-items:flex-end;gap:22px}
+    .section-title h2{font-family:'Playfair Display';font-size:28px;margin:0}
+    .section-title p{margin:0;color:var(--muted)}
+
+    /* ABOUT */
+    .about-grid{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center}
+    .about-card{background:var(--card);padding:28px;border-radius:var(--radius);box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+    .about-card h3{font-family:'Playfair Display';margin-top:0}
+    .about-card p{color:var(--muted)}
+
+    /* SERVICES */
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
+    .service{
+      background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+      border-radius:12px;padding:20px;border:3px solid rgba(255,255,255,0.03);transition:transform .35s ease, box-shadow .35s ease;
+      min-height:140px;display:flex;flex-direction:column;gap:10px
+    }
+    .service:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(15,25,40,0.6);}
+    .service h4{margin:0;font-family:'Playfair Display';font-size:18px}
+    .service p{margin:0;color:var(--muted);font-size:0.95rem}
+
+    /* CONTACT */
+    .contact-row{display:grid;grid-template-columns:3fr 380px;gap:28px;align-items:start}
+    form{background:var(--glass);padding:22px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    label{display:block;font-weight:600;color:var(--muted);font-size:0.85rem;margin-bottom:8px}
+    input,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff;outline:none}
+    textarea{min-height:120px;resize:vertical}
+    .form-row{display:flex;gap:12px}
+    .btn-primary{margin-top:12px;background:linear-gradient(90deg,var(--accent),#8ad6ff);border:none;padding:10px 14px;border-radius:8px;font-weight:700;color:#04141b;cursor:pointer}
+
+    /* FOOTER */
+    footer{padding:28px 0;color:var(--muted);font-size:0.92rem;text-align:center}
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width:1024px){
+      .hero-grid,.about-grid{grid-template-columns:1fr 360px}
+      .services-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:760px){
+      .nav{padding:12px 0}
+      .hero-grid{grid-template-columns:1fr}
+      .about-grid{grid-template-columns:1fr}
+      nav ul{display:none}
+      .mobile-toggle{display:block}
+      .services-grid{grid-template-columns:1fr}
+      .mock{order:2}
+      .hero{padding:44px 0}
+    }
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .kbd{font-family:monospace;background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:6px}
+
+    /* Accessibility preferences */
+    @media (prefers-reduced-motion:reduce){
+      *{transition:none!important;animation:none!important}
+    }
+  </style></head>
+<body>  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="logo">ES</div>
+        <div>
+          <h3>TechCake</h3>
+          <div style="font-size:12px;color:var(--muted)">Beatriz E.  Izadora M.  Maria Eduarda.</div>
+        </div>
+      </div><nav>
+    <ul>
+      <li><a href="#inicio" class="active">Início</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#servicos">Estagios</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+
+  <div style="display:flex;align-items:center;gap:12px">
+    <a href="#contato" class="cta">Comece agora</a>
+  </div>
+</div>
+
+  </header>  <main>
+    <!-- HERO / INÍCIO -->
+    <section id="inicio" class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Desenvolvedores de Sistemas </h1>
+          <p class="lead">aqui mostrarei como é ser um programador q estuda no curso de Desenvolvedor de sistema e o que nós fazemos</p>
+             <p class="lead">aqui juntamos os ensinamentos de um ensino medio comum e do ensino tecnico profissionalizante.<div class="cta-row">
+        <a class="cta" href="#contato">saber mais</a>
+        <a class="kbd" href="#servicos">Estagios</a>
+      </div>
+
+      <div style="margin-top:24px;color:var(--muted);font-size:0.95rem">Curso proporcionado pela ETEC Monsenhor Antonio Magliano e outras ETEC.</div>
+    </div>
+
+    <div class="mock" aria-hidden="true">
+      <!-- representativo: mock de tela -->
+      <img src="analise-e-desenvolvimento-de-sistemas-mancera em">
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="wrap">
+    <div class="section-title">
+      <h2>Sobre o curso.</h2>
+      <p class="muted">Jovens adolecentes buscando uma formação tecnica.</p>
+    </div>
+
+    <div class="about-grid" style="margin-top:28px">
+      <div>
+        <div class="about-card">
+          <h3>Oque faz um Desenvolvedor de Sistemas.</h3>
+          <p>
+Um desenvolvedor de sistemas (ou desenvolvedor de software) é um profissional que estuda, analisa, desenvolve, testa e mantém sistemas de informação 
+e programas computacionais, como softwares, aplicativos de celular e websites, utilizando linguagens de programação para transformar necessidades em soluções funcionais.</p>
+          <p style="margin-top:12px;color:var(--muted)"> A profissão envolve a criação de códigos, documentação, realização de testes de qualidade, e a melhoria contínua 
+            dos sistemas, atuando em diversos tipos de empresas e órgãos públicos.</p>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:18px">
+          <div style="flex:1;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)">
+            <strong style="display:block">carga horaria</strong>
+            <span class="muted">1200 horas</span>
+          </div>
+          <div style="flex:1;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)">
+            <strong style="display:block">tipo de ensino</strong>
+            <span class="muted">Ensino ETIM(Ensino Tecnico Integrado ao Medio)</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="mock" style="padding:12px;display:flex;align-items:center;justify-content:center;min-height:260px">
+          <svg width="100%" height="100%" viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="imagem estilizada">
+            <rect width="420" height="260" rx="8" fill="#161616" />
+            <g fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="2">
+              <rect x="12" y="12" width="396" height="236" rx="6" />
+            </g>
+            <text x="36" y="70" font-family="Playfair Display" font-size="27" fill="#f3f3f3">Qual formação recebe?</text>
+            <text x="36" y="100" font-family="Montserrat" font-size="17" fill="#bfb6ad">O do ensino medio comun e o tecnico</text>
+
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="wrap">
+    <div class="section-title">
+      <h2>trabalhos na area</h2>
+      <p class="muted">Três exemplos de areas que trabalho com a formação tecnica.</p>
+    </div>
+
+    <div class="services-grid">
+      <article class="service">
+        <h4>Gerenciamento de Banco de Dados:</h4>
+        <p>Implementação e manutenção de bancos de dados, garantindo a integridade das informações. </p>
+        <div style="margin-top:auto;color:var(--muted);font-size:0.9rem">Inclui: marca, paleta, tipografia</div>
+      </article>
+
+      <article class="service">
+        <h4>Desenvolvimento de Software e Web:</h4>
+        <p>Criação e atualização de programas e sistemas, utilizando diversas plataformas e tecnologias. </p>
+        <div style="margin-top:auto;color:var(--muted);font-size:0.9rem">HTML5 • CSS3 • JS</div>
+      </article>
+
+      <article class="service">
+        <h4>Análise de Sistemas: </h4>
+        <p> Análise de requisitos e funcionalidades do sistema para propor e implementar soluções. </p>
+        <div style="margin-top:auto;color:var(--muted);font-size:0.9rem">achar problemas ou como melhorar</div>
+      </article>
+    </div>
+  </div>
+
+   
+<!-- CONTATO -->
+<section id="contato">
+  <div class="wrap">
+    <div class="section-title">
+      <h2>Contato</h2>
+      <p class="muted">Vamos conversar sobre seu o seu futuro, entre em contato com a etec.</p>
+    </div>
+
+    <div class="contact-row" style="margin-top:24px">
+      <form id="contactForm">
+        <div>
+          <label for="name">Nome</label>
+          <input id="name" name="name" type="text" placeholder="Seu nome" required>
+        </div>
+        <div style="margin-top:12px">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="seu@exemplo.com" required>
+        </div>
+        <div style="margin-top:12px">
+          <label for="message">Mensagem</label>
+          <textarea id="message" name="message" placeholder="Conte um pouco sobre o projeto" required></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Enviar mensagem</button>
+
+        <p id="formNotice" style="margin-top:12px;color:var(--muted);font-size:0.9rem">Ou envie um email diretamente para <a href="mailto:contato@estudio.com" style="color:var(--accent);text-decoration:none">contato@estudio.com</a></p>
+      </form>
+
+      <div>
+        <div class="about-card" style="background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))">
+          <h3>Onde estamos?</h3>
+          <p class="muted">Pode manter contato com a gente atravz do proprio site da etec ou pessoalmente aqui na escola</p>
+
+          <div style="margin-top:14px;display:flex;gap:10px">
+            <div style="flex:1;font-size:0.9rem;color:var(--muted)"><strong>instagram</strong><div style="margin-top:6px">+55 11 9XXXX-XXXX</div></div>
+            <div style="flex:1;font-size:0.9rem;color:var(--muted)"><strong>local</strong><div style="margin-top:6px">Praça Dr. Martinho Funchal de Barros, 277 - Williams, Garça - SP, 17402-059</div></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+      <div style="color:var(--muted)">Feito por alunas da ETEC</div>
+      <div style="color:var(--muted)">Feito com cuidado e com os conhecimentos das aulas <span style="color:var(--accent)">desenvolvedoras de sistemas.</span></div>
+    </div>
+  </div>
+</footer>
+
+  </main>  <script>
+    // Smooth active link switching on scroll
+    const links = document.querySelectorAll('nav a');
+    const sections = [...document.querySelectorAll('main section')];
+
+    function onScroll(){
+      const scrollPos = window.scrollY + window.innerHeight/3;
+      let current = sections[0];
+      for(const sec of sections){
+        if(sec.offsetTop <= scrollPos) current = sec;
+      }
+      links.forEach(a => a.classList.remove('active'));
+      const active = document.querySelector('nav a[href="#' + current.id + '"]');
+      if(active) active.classList.add('active');
+    }
+    window.addEventListener('scroll', onScroll);
+    onScroll();
+
+    // Simple contact form behaviour (no backend): construct mailto and open user's email client
+    const form = document.getElementById('contactForm');
+    const notice = document.getElementById('formNotice');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = encodeURIComponent(form.name.value.trim());
+      const email = encodeURIComponent(form.email.value.trim());
+      const message = encodeURIComponent(form.message.value.trim());
+      if(!name || !email || !message) return;
+
+      const subject = encodeURIComponent('Contato via site: ' + name);
+      const body = encodeURIComponent('Nome: ' + name + '\nEmail: ' + email + '\n\nMensagem:\n' + decodeURIComponent(message));
+      const mailto = `mailto:contato@estudio.com?subject=${subject}&body=${body}`;
+      // try to open mailto
+      window.location.href = mailto;
+
+      notice.textContent = 'Abrindo cliente de email... Caso não abra, envie diretamente para contato@estudio.com';
+
+      // small friendly reset
+      setTimeout(()=>{ form.reset(); }, 600);
+    });
+
+    // Respect reduced motion
+    if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+      document.querySelectorAll('*').forEach(el=>el.style.transition='none');
+    }
+  </script></body>
+</html>
+   
